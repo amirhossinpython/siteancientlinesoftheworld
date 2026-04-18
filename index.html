@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>AncientLinesOfTheWorld | مستندات کامل خطوط باستانی</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+            background: #0A0A0F;
+            color: #E5E7EB;
+            line-height: 1.6;
+            direction: rtl;
+        }
+
+        /* منوی سمت راست */
+        .sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 300px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0F0F1A 0%, #0A0A0F 100%);
+            border-left: 1px solid rgba(201, 160, 61, 0.3);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 30px 0;
+            transition: transform 0.3s ease;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .sidebar.closed {
+            transform: translateX(100%);
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding: 0 20px 25px;
+            border-bottom: 1px solid rgba(201, 160, 61, 0.3);
+            margin-bottom: 25px;
+        }
+
+        .sidebar-header h2 {
+            color: #C9A03D;
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+
+        .sidebar-header p {
+            font-size: 0.8rem;
+            color: #9CA3AF;
+            margin-top: 5px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0 15px;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 10px 18px;
+            color: #D1D5DB;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border-right: 3px solid transparent;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(201, 160, 61, 0.15);
+            color: #C9A03D;
+            border-right-color: #C9A03D;
+        }
+
+        .sidebar-category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6B7280;
+            padding: 15px 18px 5px;
+            font-weight: 600;
+        }
+
+        /* دکمه منو */
+        .menu-toggle {
+            position: fixed;
+            right: 20px;
+            top: 20px;
+            background: #C9A03D;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            color: #0A0A0F;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* محتوای اصلی */
+        .main-content {
+            margin-right: 300px;
+            padding: 30px 50px;
+            transition: margin-right 0.3s ease;
+        }
+
+        .main-content.full {
+            margin-right: 0;
+        }
+
+        /* هدر */
+        .hero {
+            background: linear-gradient(135deg, #1A1A2E 0%, #0F0F1A 100%);
+            border-radius: 24px;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(201, 160, 61, 0.3);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #E5E7EB, #C9A03D);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #9CA3AF;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: #C9A03D20;
+            border: 1px solid #C9A03D;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-top: 20px;
+            color: #C9A03D;
+        }
+
+        /* کارت کلاس‌ها */
+        .class-card {
+            background: #12121A;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #2A2A3A;
+            transition: all 0.3s;
+        }
+
+        .class-card:hover {
+            border-color: #C9A03D50;
+            transform: translateY(-2px);
+        }
+
+        .class-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .class-icon {
+            font-size: 2rem;
+        }
+
+        .class-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #C9A03D;
+            font-family: monospace;
+        }
+
+        .class-desc {
+            color: #9CA3AF;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2A2A3A;
+        }
+
+        /* جدول پارامترها */
+        .params-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.85rem;
+        }
+
+        .params-table th,
+        .params-table td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #2A2A3A;
+        }
+
+        .params-table th {
+            background: #1A1A2E;
+            color: #C9A03D;
+            font-weight: 600;
+        }
+
+        .params-table td {
+            color: #D1D5DB;
+        }
+
+        .param-name {
+            font-family: monospace;
+            color: #FCD34D;
+        }
+
+        .param-type {
+            color: #60A5FA;
+        }
+
+        /* باکس کد */
+        .code-box {
+            background: #0A0A0F;
+            border-radius: 16px;
+            margin: 20px 0;
+            border: 1px solid #2A2A3A;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: #1A1A2E;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #2A2A3A;
+        }
+
+        .code-title {
+            color: #C9A03D;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .copy-btn {
+            background: #2A2A3A;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            color: #E5E7EB;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #C9A03D;
+            color: #0A0A0F;
+        }
+
+        pre {
+            padding: 20px;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+        }
+
+        code {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #FCD34D;
+            direction: ltr;
+            text-align: left;
+            display: block;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        /* گرید نصب */
+        .install-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .install-card {
+            background: #12121A;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #2A2A3A;
+        }
+
+        .install-card h3 {
+            color: #C9A03D;
+            margin-bottom: 15px;
+        }
+
+        /* فوتر */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+            border-top: 1px solid #2A2A3A;
+            color: #6B7280;
+        }
+
+        /* اسکرول */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1A1A2E;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #C9A03D;
+            border-radius: 10px;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 280px;
+            }
+            .main-content {
+                margin-right: 0;
+                padding: 20px;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .class-name {
+                font-size: 1.3rem;
+            }
+            .params-table th,
+            .params-table td {
+                padding: 8px;
+                font-size: 0.7rem;
+            }
+            .install-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<button class="menu-toggle" id="menuToggle">☰</button>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div style="font-size: 2.5rem;">🏛️</div>
+        <h2>AncientLines</h2>
+        <p>نسخه 4.7.0</p>
+    </div>
+    
+    <div class="sidebar-category">📚 اصلی</div>
+    <ul class="sidebar-nav">
+        <li><a href="#home" class="active">🏠 صفحه اصلی</a></li>
+        <li><a href="#install">⚡ نصب و میرورها</a></li>
+        <li><a href="#about">📖 درباره ما</a></li>
+    </ul>
+
+    <div class="sidebar-category">🏛️ کلاس‌ها</div>
+    <ul class="sidebar-nav">
+        <li><a href="#AncientScripts">📜 AncientScripts</a></li>
+        <li><a href="#AncientTimeline">⏳ AncientTimeline</a></li>
+        <li><a href="#AncientImageGenerator">🖼️ AncientImageGenerator</a></li>
+        <li><a href="#AncientScriptAI">🤖 AncientScriptAI</a></li>
+        <li><a href="#AncientWeb">🌐 AncientWeb</a></li>
+        <li><a href="#AncientAnimator">🎬 AncientAnimator</a></li>
+        <li><a href="#AncientReverseAI">🔄 AncientReverseAI</a></li>
+        <li><a href="#AnalyzePhoto">📸 AnalyzePhoto</a></li>
+        <li><a href="#AncientAIWeb">🤖🖼️ AncientAIWeb</a></li>
+    </ul>
+</aside>
+
+<main class="main-content" id="mainContent">
+    <section id="home">
+        <div class="hero">
+            <h1>AncientLines<span style="color:#C9A03D;">OfTheWorld</span></h1>
+            <p>تبدیل فارسی و انگلیسی به 13 خط باستانی | رونی، میخی، هیروگلیف، پهلوی، اوستایی و...</p>
+            <div class="version-badge">📦 آخرین نسخه 4.7.0 - 29 فروردین 1405</div>
+        </div>
+    </section>
+
+    <section id="install">
+        <div class="class-card">
+            <div class="class-header">
+                <span class="class-icon">⚡</span>
+                <span class="class-name">نصب سریع</span>
+            </div>
+            <div class="install-grid">
+                <div class="install-card">
+                    <h3>📦 نصب عادی</h3>
+                    <div class="code-box">
+                        <div class="code-header">
+                            <span class="code-title">pip install</span>
+                            <button class="copy-btn" data-code="pip install --upgrade ancientlinesoftheworld">📋 کپی</button>
+                        </div>
+                        <pre><code>pip install --upgrade ancientlinesoftheworld</code></pre>
+                    </div>
+                </div>
+                <div class="install-card">
+                    <h3>🇮🇷 نصب با میرور ایرانی (ران فلیر)</h3>
+                    <div class="code-box">
+                        <div class="code-header">
+                            <span class="code-title">mirror-pypi.runflare.com</span>
+                            <button class="copy-btn" data-code="pip install -i https://mirror-pypi.runflare.com/simple --upgrade ancientlinesoftheworld">📋 کپی</button>
+                        </div>
+                        <pre><code>pip install -i https://mirror-pypi.runflare.com/simple --upgrade ancientlinesoftheworld</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="class-card">
+            <div class="class-header">
+                <span class="class-icon">📜</span>
+                <span class="class-name">درباره ما</span>
+            </div>
+            <p class="class-desc">AncientLinesOfTheWorld تنها کتابخانه پایتون است که متن فارسی و انگلیسی را به 13 خط باستانی مختلف تبدیل می‌کند. از میخی و هیروگلیف گرفته تا خط رونی وایکینگ‌ها. تمام کلاس‌ها با پشتیبانی از راست به چپ، هوش مصنوعی، تولید تصویر و وب‌اپ محلی.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                <span style="background:#1A1A2E; padding:5px 12px; border-radius:20px;">✅ 13 خط باستانی</span>
+                <span style="background:#1A1A2E; padding:5px 12px; border-radius:20px;">✅ 10 کلاس قدرتمند</span>
+                <span style="background:#1A1A2E; padding:5px 12px; border-radius:20px;">✅ AI و تصویر</span>
+                <span style="background:#1A1A2E; padding:5px 12px; border-radius:20px;">✅ رایگان و متن‌باز</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== کلاس 1 ==================== -->
+    <section id="AncientScripts">
+        <div class="class-card">
+            <div class="class-header">
+                <span class="class-icon">📜</span>
+                <span class="class-name">AncientScripts</span>
+            </div>
+            <p class="class-desc">کلاس اصلی تبدیل متن به خطوط باستانی. پشتیبانی از 13 خط: رونی، میخی، هیروگلیف، پهلوی، اوستایی، مانوی، خط B، براهمی، هاروشتی، عبری، سانسکریت، اکدی، استخوان پیشگویی.</p>
+            
+            <div class="code-box">
+                <div class="code-header">
+                    <span class="code-title">🐍 مثال تبدیل به خط رونی (وایکینگ)</span>
+                    <button class="copy-btn" data-code='from ancient import AncientScripts\n\nconverter = AncientScripts()\nresult = converter.runic("سلام دنیا")\nprint(result)'>📋 کپی</button>
+                </div>
+                <pre><code>from ancient import AncientScripts
+
+converter = AncientScripts()
+result = converter.runic("سلام دنیا")
+print(result)  # خروجی: ᛋᛚᚨᛗ ᛞᚾᛁᚨ</code></pre>
+            </div>
+
+            <div class="code-box">
+                <div class="code-header">
+                    <span class="code-title">🐍 تبدیل به خط میخی</span>
+                    <button class="copy-btn" data-code='from ancient import AncientScripts\n\nconverter = AncientScripts()\nresult = converter.cuneiform("پادشاه")\nprint(result)'>📋 کپی</button>
+                </div>
+                <pre><code>from ancient import AncientScripts
+
+converter = AncientScripts()
+result = converter.cuneiform("پادشاه")
+print(result)</code></pre>
+            </div>
+
+            <div class="code-box">
+                <div class="code-header">
+                    <span class="code-title">🐍 تبدیل به خط هیروگلیف مصری</span>
+                    <button class="copy-btn" data-code='from ancient import AncientScripts\n\nconverter = AncientScripts()\nresult = converter.hieroglyph("خدا")\nprint(result)'>📋 کپی</button>
+                </div>
+                <pre><code>from ancient import AncientScripts
+
+converter = AncientScripts()
+result = converter.hieroglyph("خدا")
+print(result)</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== کلاس 2 ==================== -->
+    <section id="AncientTimeline">
+        <div class="class-card">
+            <div class="class-header">
+                <span class="class-icon">⏳</span>
+                <span class="class-name">AncientTimeline</span>
+            </div>
+            <p class="class-desc">نمایش زمان فعلی به خطوط باستانی (میخی، پهلوی، مانوی، هیروگلیف، اکدی، اوراکل بون، اوستایی)</p>
+            
+            <table class="params-table">
+                <thead><tr><th>پارامتر</th><th>نوع</th><th>توضیح</th></tr></thead>
+                <tbody>
+                    <tr><td class="param-name">script</td><td class="param-type">str</td><td>خط باستانی: 'cuneiform', 'pahlavi', 'manichaean', 'hieroglyph', 'akkadian', 'oracle_bone', 'avestan'</td></tr>
+                    <tr><td class="param-name">ancient_format</td><td class="param-type">bool</td><td>اگر True باشد، تاریخ به سبک باستانی نمایش داده می‌شود</td></tr>
+                </tbody>
+            </table>
+
+            <div class="code-box">
+                <div class="code-header">
+                    <span class="code-title">🐍 نمایش زمان به خط پهلوی</span>
+                    <button class="copy-btn" data-code='from ancient import AncientTimeline\n\ntimeline = AncientTimeline(script="pahlavi", ancient_format=True)\nprint(timeline.as_text())\ntimeline.show()'>📋 کپی</button>
+                </div>
+                <pre><code>from ancient import AncientTimeline
+
+timeline = AncientTimeline(script="pahlavi", ancient_format=True)
+print(timeline.as_text())  # دریافت زمان فعلی به صورت متن
+timeline.show()            # نمایش زمان روی کنسول</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== کلاس 3 ==================== -->
+    <section id="AncientImageGenerator">
+        <div class="class-card">
+            <div class="class-header">
+                <span class="class-icon">🖼️</span>
+                <span class="class-name">AncientImageGenerator</span>
+            </div>
+            <p class="class-desc">تولید تصاویر از خطوط باستانی با قابلیت شخصی‌سازی رنگ، راست به چپ و کنتراست خودکار</p>
+            
+            <table class="params-table">
+                <thead><tr><th>پارامتر</th><th>نوع</th><th>توضیح</th></tr></thead>
+                <tbody>
+                    <tr><td class="param-name">text</td><td class="param-type">str</td><td>متن ورودی</td></tr>
+                    <tr><td class="param-name">output_filename</td><td class="param-type">str</td><td>نام فایل خروجی (اختیاری)</td></tr>
+                    <tr><td class="param-name">rtl</td><td class="param-type">bool</td><td>نوشتن راست به چپ</td></tr>
+                    <tr><td class="param-name">enhance_contrast</td><td class="param-type">bool</td><td>افزایش خودکار کنتراست</td></tr>
+                    <tr><td class="param-name">text_color</td><td class="param-type">tuple</td><td>رنگ متن به صورت RGB مانند (255,215,0) برای طلایی</td></tr>
+                </tbody>
+            </table>
+
+            <div class="code-box">
+                <div class="code-header">
+                    <span class="code-title">🐍 ساخت تصویر با خط میخی و رنگ طلایی</span>
+                    <button class="copy-btn" data-code='from ancient import AncientImageGenerator\n\ngenerator = AncientImageGenerator(script="cuneiform")\noutput = generator.generate_image("تمدن ایران", text_color=(255,215,0), rtl=True)\nprint(output)'>📋 کپی</button>
+                </div>
+                <pre><code>from ancient import AncientImageGenerator
+
+generator = AncientImageGenerator(script="cuneiform")
+output = generator.generate_image(
+    "تمدن ایران",
+    text_color=(255, 215, 0),
+    rtl=True,
+    enhance_contrast=True
+)
+print(output)</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== کلاس 4 ==================== -->
+    <section id="AncientScriptAI">
+        <div class="class-card">
+            <div class="class-header">
+                <span class="class-icon">🤖</span>
+                <span class="class-name">AncientScriptAI</span>
+            </div>
+            <p class="class-desc">پردازش و تولید محتوای هوشمند با خطوط باستانی. نیاز به API Key از لیارا.</p>
+            
+            <div class="code-box">
+                <div class="code-header">
+                    <span class="code-title">🐍 دریافت پاسخ AI به خط میخی</span>
+                    <button class="copy-btn" data-code='from ancient import AncientScriptAI\n\nai = AncientScriptAI(api_key="YOUR_API_KEY", base_url="YOUR_URL")\nresponse = ai.get_ancient_response("تاریخ ایران", script="cuneiform")\nprint(response)'>📋 کپی</button>
+                </div>
+                <pre><code>from ancient import AncientScriptAI
+
+ai = AncientScriptAI(api_key="YOUR_API_KEY", base_url="YOUR_URL")
+response = ai.get_ancient_response("تاریخ ایران", script="cuneiform")
+print(response)</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== کلاس 5 ==================== -->
+    <section id="AncientWeb">
+        <div class="class-card">
+            <div class="class-header">
+                <span class="class-icon">🌐</span>
+                <span class="class-name">AncientWeb</span>
+            </div>
+            <p class="class-desc">وب‌اپ محلی ساده (آفلاین) برای تبدیل متن به خطوط باستانی بدون نیاز به API.</p>
+            
+            <div class="code-box">
+                <div class="code-header">
+                    <span class="code-title">🐍 اجرای وب‌اپ محلی</span>
+                    <button class="copy-btn" data-code='from ancient import AncientWeb\n\napp = AncientWeb(version="4.7.0")\napp.run_app()'>📋 کپی</button>
+                </div>
+                <pre><code>from ancient import AncientWeb
+
+app = AncientWeb(version="4.7.0")
+app.run_app()  # اجرا در http://localhost:5000</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== کلاس 6 ==================== -->
+    <section id="AncientAnimator">
+        <div class="class-card">
+            <div class="class-header">
+                <span class="class-icon">🎬</span>
+                <span class="class-name">AncientAnimator</span>
+            </div>
+            <p class="class-desc">انیمیشن نوشته شدن خطوط باستانی کاراکتر به کاراکتر در ترمینال</p>
+            
+            <div class="code-box">
+                <div class="code-header">
+                    <span class="code-title">🐍 انیمیشن خط رونی</span>
+                    <button class="copy-btn" data-code='from ancient import AncientAnimator\n\nanimator = AncientAnimator(delay=0.1)\nanimator.run(text="Hello World", script="runic")'>📋 کپی</button>
+                </div>
+                <pre><code>from ancient import AncientAnimator
+
+animator = AncientAnimator(delay=0.1)
+animator.run(text="Hello World", script="runic")</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== کلاس 7 ==================== -->
+    <section id="AncientReverseAI">
+        <div class="class-card">
+            <div class="class-header">
+                <span class="class-icon">🔄</span>
+                <span class="class-name">AncientReverseAI</span>
+            </div>
+            <p class="class-desc">تبدیل متن باستانی به فارسی و انگلیسی با هوش مصنوعی. نیاز به API Key.</p>
+            
+            <div class="code-box">
+                <div class="code-header">
+                    <span class="code-title">🐍 ترجمه خط رونی به فارسی</span>
+                    <button class="copy-btn" data-code='from ancient import AncientReverseAI\n\nai = AncientReverseAI(api_key="YOUR_API_KEY", base_url="YOUR_URL")\nresult = ai.translate(text="ᛋᛚᚨᛗ", script="runic")\nprint(result)'>📋 کپی</button>
+                </div>
+                <pre><code>from ancient import AncientReverseAI
+
+ai = AncientReverseAI(api_key="YOUR_API_KEY", base_url="YOUR_URL")
+result = ai.translate(text="ᛋᛚᚨᛗ", script="runic")
+print(result)  # خروجی: سلام - Salam</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== کلاس 8 ==================== -->
+    <section id="AnalyzePhoto">
+        <div class="class-card">
+            <div class="class-header">
+                <span class="class-icon">📸</span>
+                <span class="class-name">AnalyzePhoto</span>
+            </div>
+            <p class="class-desc">تحلیل تصویر خطوط باستانی با AI. تشخیص نوع خط، تفسیر و ترجمه.</p>
+            
+            <div class="code-box">
+                <div class="code-header">
+                    <span class="code-title">🐍 تحلیل تصویر خط باستانی</span>
+                    <button class="copy-btn" data-code='from ancient import AnalyzePhoto\n\nanalyzer = AnalyzePhoto(api_key="YOUR_API_KEY", base_url="YOUR_URL")\nresult = analyzer.analyze_image("test.png")\nprint(result)'>📋 کپی</button>
+                </div>
+                <pre><code>from ancient import AnalyzePhoto
+
+analyzer = AnalyzePhoto(api_key="YOUR_API_KEY", base_url="YOUR_URL")
+result = analyzer.analyze_image("test.png")
+print(result)  # نوع خط، معنی، ترجمه فارسی و انگلیسی</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== کلاس 9 ==================== -->
+    <section id="AncientAIWeb">
+        <div class="class-card">
+            <div class="class-header">
+                <span class="class-icon">🤖🖼️</span>
+                <span class="class-name">AncientAIWeb</span>
+            </div>
+            <p class="class-desc">وب‌اپ هوشمند ترکیبی از AncientImageGenerator + AnalyzePhoto + Flask. ساخت تصویر و تحلیل خودکار با AI.</p>
+            
+            <table class="params-table">
+                <thead><tr><th>متد</th><th>توضیح</th></tr></thead>
+                <tbody>
+                    <tr><td class="param-name">run_app()</td><td>اجرای وب‌اپ روی لوکال‌هاست</td></tr>
+                    <tr><td class="param-name">set_config()</td><td>شخصی‌سازی رنگ، RTL و کنتراست</td></tr>
+                </tbody>
+            </table>
+
+            <div class="code-box">
+                <div class="code-header">
+                    <span class="code-title">🐍 راه‌اندازی وب‌اپ هوشمند</span>
+                    <button class="copy-btn" data-code='from ancient import AncientAIWeb\n\nweb = AncientAIWeb(api_key="YOUR_API_KEY", base_url="YOUR_URL")\nweb.set_config(enhance_contrast=True, text_color=(255,215,0), rtl=True)\nweb.run_app(port=8000)'>📋 کپی</button>
+                </div>
+                <pre><code>from ancient import AncientAIWeb
+
+web = AncientAIWeb(api_key="YOUR_API_KEY", base_url="YOUR_URL")
+web.set_config(
+    enhance_contrast=True,
+    text_color=(255, 215, 0),
+    rtl=True
+)
+web.run_app(port=8000)</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        <p>💫 ساخته شده توسط <strong>AmirHossein Khazaei</strong></p>
+        <p>© 2025-2026 AncientLinesOfTheWorld | رایگان و متن‌باز | <a href="https://pypi.org/project/ancientlinesoftheworld/4.7.0/" style="color:#C9A03D;" target="_blank">📦 PyPI</a></p>
+    </div>
+</main>
+
+<script>
+    // منو باز و بسته
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('mainContent');
+
+    menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('closed');
+        mainContent.classList.toggle('full');
+    });
+
+    // بستن منو در موبایل با کلیک بیرون
+    document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+            if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                sidebar.classList.add('closed');
+                mainContent.classList.add('full');
+            }
+        }
+    });
+
+    // کپی کد
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const code = btn.getAttribute('data-code');
+            if (code) {
+                try {
+                    await navigator.clipboard.writeText(code);
+                    const original = btn.innerHTML;
+                    btn.innerHTML = '✅ کپی شد!';
+                    setTimeout(() => btn.innerHTML = original, 2000);
+                } catch (err) {
+                    btn.innerHTML = '❌ خطا';
+                    setTimeout(() => btn.innerHTML = '📋 کپی', 1500);
+                }
+            }
+        });
+    });
+
+    // هایلایت منو بر اساس اسکرول
+    const sections = document.querySelectorAll('[id]');
+    const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (scrollY >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href');
+            if (href === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+</body>
+</html>
